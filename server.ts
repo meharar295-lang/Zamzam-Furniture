@@ -52,5 +52,5 @@ app.use((_req: Request, res: Response) => {
 });
 
 app.listen(PORT, '0.0.0.0', () => {
-  console.log(`Zamzam Furniture static site listening on port ${PORT}`);
+  console.log(`Mehar Royale static site listening on port ${PORT}`);
 });
