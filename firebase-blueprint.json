@@ -1,0 +1,369 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private customer profile and delivery contact details isolated under the owning user path.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID owning this profile."
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Recipient full name for white-glove deliveries."
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160,
+          "description": "Contact email address."
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Primary phone number for delivery scheduling."
+        },
+        "addressLine": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Street address and unit number."
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Delivery city."
+        },
+        "postalCode": {
+          "type": "string",
+          "maxLength": 24,
+          "description": "Postal or ZIP code."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "Building access, elevator, or showroom preferences."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of initial profile creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile update."
+        }
+      },
+      "required": ["userId", "fullName", "email", "phone", "addressLine", "city", "postalCode", "notes", "createdAt", "updatedAt"]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "A catalog piece saved to a customer's personal wishlist.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Living", "Dining", "Bedroom", "Storage", "Accents"]
+        },
+        "finish": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "price": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "productId", "productName", "category", "finish", "price", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer furniture order header containing totals, shipping destination, and lifecycle status.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orderNumber": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "pattern": "^ZZ-[0-9]{4,8}$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Confirmed", "Crafting", "In Transit", "Delivered", "Cancelled"]
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["Cash on Delivery", "Bank Wire"]
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "tax": {
+          "type": "number"
+        },
+        "shippingFee": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "itemCount": {
+          "type": "number"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "recipientName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 40
+        },
+        "addressLine": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 240
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "postalCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 24
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "orderNumber",
+        "status",
+        "paymentMethod",
+        "subtotal",
+        "tax",
+        "shippingFee",
+        "total",
+        "itemCount",
+        "summary",
+        "recipientName",
+        "phone",
+        "addressLine",
+        "city",
+        "postalCode",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderItem": {
+      "title": "OrderItem",
+      "description": "Individual furniture line item stored in the subcollection under an order.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sku": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "finish": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "unitPrice": {
+          "type": "number"
+        },
+        "quantity": {
+          "type": "number"
+        },
+        "lineTotal": {
+          "type": "number"
+        }
+      },
+      "required": ["orderId", "userId", "productId", "sku", "name", "finish", "unitPrice", "quantity", "lineTotal"]
+    },
+    "LayerDesign": {
+      "title": "LayerDesign",
+      "description": "Saved configuration of an editable SVG layer studio composition.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "templateId": {
+          "type": "string",
+          "enum": ["fountain-crest", "atelier-plaque", "salon-plan", "armchair-elevation"]
+        },
+        "background": {
+          "type": "string",
+          "enum": ["midnight", "alabaster", "walnut", "transparent"]
+        },
+        "primaryColor": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 9,
+          "pattern": "^#[0-9a-fA-F]{3,8}$"
+        },
+        "secondaryColor": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 9,
+          "pattern": "^#[0-9a-fA-F]{3,8}$"
+        },
+        "accentColor": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 9,
+          "pattern": "^#[0-9a-fA-F]{3,8}$"
+        },
+        "headlineText": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "sublineText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "monogramText": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "layerOrder": {
+          "type": "array"
+        },
+        "hiddenLayerIds": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "templateId",
+        "background",
+        "primaryColor",
+        "secondaryColor",
+        "accentColor",
+        "headlineText",
+        "sublineText",
+        "monogramText",
+        "layerOrder",
+        "hiddenLayerIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/profile/{docId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private customer profile & delivery details, strictly owner-only."
+    },
+    "/users/{userId}/wishlist/{productId}": {
+      "schema": { "$ref": "#/entities/WishlistItem" },
+      "description": "Customer wishlist items stored under user path."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer furniture orders queried strictly by userId."
+    },
+    "/orders/{orderId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/OrderItem" },
+      "description": "Line items belonging to a specific order, protected by Master Gate on parent order."
+    },
+    "/layerDesigns/{designId}": {
+      "schema": { "$ref": "#/entities/LayerDesign" },
+      "description": "Saved editable SVG layer studio configurations owned by authenticated users."
+    }
+  }
+}

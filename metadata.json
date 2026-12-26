@@ -1,0 +1,6 @@
+{
+  "name": "Zamzam Furniture",
+  "description": "Luxury bespoke furniture storefront, modern catalog, editable SVG layer studio, and authenticated client dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
