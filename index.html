@@ -1,20 +1,555 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Zamzam Furniture — Bespoke Interiors & Atelier Catalog</title>
-    <meta name="description" content="Explore Zamzam Furniture's handcrafted luxury collection, customize layered SVG room crests, and manage orders in your client dashboard." />
-    <meta property="og:title" content="Zamzam Furniture — Bespoke Interiors & Atelier Catalog" />
-    <meta property="og:description" content="Handcrafted walnut, marble, and royal velvet furniture paired with an editable layer studio and client dashboard." />
+    <title>Zamzam Furniture — Bespoke Interiors &amp; Kasur Showroom</title>
+    <meta
+      name="description"
+      content="Explore Zamzam Furniture's handcrafted walnut, marble, and royal velvet collection. All Pakistan delivery from Dipalpur Road, Bypass Gol Chakkar, Faqeeri Wala, Kasur. Call 0320-4811740."
+    />
+    <meta property="og:title" content="Zamzam Furniture — Bespoke Interiors &amp; Kasur Showroom" />
+    <meta
+      property="og:description"
+      content="Handcrafted walnut, marble, and royal velvet furniture with All Pakistan delivery. Visit our Kasur showroom or call 0320-4811740."
+    />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/jpeg" href="./assets/zamzam-crest.jpeg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
   </head>
-  <body class="bg-[#070D17] text-[#F3EFE6] antialiased selection:bg-[#C9A456]/30 selection:text-[#F3EFE6]">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body>
+    <div class="site-shell">
+      <!-- Sticky Header (Strict 3-zone layout) -->
+      <header class="topbar" id="topbar">
+        <div class="container topbar-inner">
+          <!-- Zone 1: Brand -->
+          <a href="#hero" class="brand" data-scroll="hero">
+            <img
+              src="./assets/zamzam-crest.jpeg"
+              alt="Zamzam Furniture crest"
+              class="brand-crest"
+              referrerpolicy="no-referrer"
+            />
+            <span class="brand-name">Zamzam Furniture</span>
+          </a>
+
+          <!-- Zone 2: Desktop Navigation -->
+          <nav class="nav-desktop" aria-label="Primary navigation">
+            <a href="#hero" class="nav-link" data-scroll="hero">Home</a>
+            <a href="#collection" class="nav-link" data-scroll="collection">Collection</a>
+            <a href="#gallery" class="nav-link" data-scroll="gallery">Gallery</a>
+            <a href="#craftsmanship" class="nav-link" data-scroll="craftsmanship">Craftsmanship</a>
+          </nav>
+
+          <!-- Zone 3: Primary Action + Mobile Toggle -->
+          <div class="topbar-actions">
+            <a href="#showroom" class="btn btn-primary btn-sm" data-scroll="showroom">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span>Visit Kasur</span>
+            </a>
+
+            <button
+              type="button"
+              id="mobile-menu-btn"
+              class="mobile-menu-btn"
+              aria-label="Open navigation menu"
+              aria-expanded="false"
+              aria-controls="mobile-nav"
+            >
+              <svg id="icon-menu-open" class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" x2="20" y1="12" y2="12" />
+                <line x1="4" x2="20" y1="6" y2="6" />
+                <line x1="4" x2="20" y1="18" y2="18" />
+              </svg>
+              <svg id="icon-menu-close" class="icon-md hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Slide-Down Nav -->
+        <nav id="mobile-nav" class="nav-mobile hidden" aria-label="Mobile navigation">
+          <a href="#hero" class="nav-mobile-link" data-scroll="hero">Home</a>
+          <a href="#collection" class="nav-mobile-link" data-scroll="collection">Collection</a>
+          <a href="#gallery" class="nav-mobile-link" data-scroll="gallery">Gallery</a>
+          <a href="#craftsmanship" class="nav-mobile-link" data-scroll="craftsmanship">Craftsmanship</a>
+          <a href="#showroom" class="nav-mobile-link" data-scroll="showroom">Visit Kasur</a>
+        </nav>
+      </header>
+
+      <main class="main-content">
+        <!-- Editorial Hero -->
+        <section id="hero" class="hero">
+          <img
+            src="./assets/hero-royal-salon.jpg"
+            alt="Zamzam Furniture architectural living room salon"
+            class="hero-bg"
+            referrerpolicy="no-referrer"
+          />
+          <div class="hero-scrim-x" aria-hidden="true"></div>
+          <div class="hero-scrim-y" aria-hidden="true"></div>
+
+          <div class="container hero-content">
+            <div class="hero-inner">
+              <p class="eyebrow eyebrow-light">Kasur, Punjab · Established 1998</p>
+              <h1 class="hero-title">Heirloom Furniture Shaped for Quiet Grandeur</h1>
+              <p class="hero-desc">
+                Discover Zamzam Furniture’s handcrafted collection of fluted walnut, honed
+                marble, and tufted midnight velvet—crafted individually in our showroom for
+                private residences and salons.
+              </p>
+
+              <div class="hero-actions">
+                <a href="#collection" class="btn btn-primary btn-lg" data-scroll="collection">
+                  <span>Explore Collection</span>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </a>
+                <a href="tel:+923204811740" class="btn btn-hero-phone btn-lg">
+                  <svg class="icon icon-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                  <span class="mono tabular">0320-4811740</span>
+                </a>
+              </div>
+
+              <div class="hero-meta">
+                <span>Dipalpur Road, Faqeeri Wala, Kasur</span>
+                <span class="sep" aria-hidden="true">·</span>
+                <span class="hero-meta-highlight">All Pakistan Delivery</span>
+                <span class="sep" aria-hidden="true">·</span>
+                <a
+                  href="https://wa.me/923204811740"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="hero-meta-link"
+                >
+                  Message on WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4-Column Craftsmanship Strip -->
+        <section class="pillars-section" aria-label="Showroom highlights">
+          <div class="container pillars-grid">
+            <div class="pillar-item">
+              <p class="pillar-num mono tabular">01.</p>
+              <h2 class="pillar-title">Kiln-Dried Hardwoods</h2>
+              <p class="pillar-detail">
+                Quarter-sawn walnut and solid oak shaped with classic mortise-and-tenon joinery.
+              </p>
+            </div>
+            <div class="pillar-item">
+              <p class="pillar-num mono tabular">02.</p>
+              <h2 class="pillar-title">Tailored Upholstery</h2>
+              <p class="pillar-detail">
+                Silk-mohair velvets, Belgian bouclé, and full-grain leather upholstered to order.
+              </p>
+            </div>
+            <div class="pillar-item">
+              <p class="pillar-num mono tabular">03.</p>
+              <h2 class="pillar-title">Custom Dimensions</h2>
+              <p class="pillar-detail">
+                Every sofa, dining table, and bedroom suite can be proportioned for your home.
+              </p>
+            </div>
+            <div class="pillar-item">
+              <p class="pillar-num mono tabular">04.</p>
+              <h2 class="pillar-title">All Pakistan Delivery</h2>
+              <p class="pillar-detail">
+                Safe, protective packing and reliable furniture delivery to every city across Pakistan.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Full Showcase Collection -->
+        <section id="collection" class="section-collection">
+          <div class="container">
+            <div class="section-header section-header-row">
+              <div>
+                <p class="eyebrow">Signature Collection</p>
+                <h2 class="section-title">Handcrafted Atelier Pieces</h2>
+              </div>
+
+              <div class="filter-bar" role="tablist" aria-label="Filter showcase by category" id="filter-bar">
+                <button type="button" role="tab" aria-selected="true" class="filter-btn active" data-category="All">
+                  All Pieces
+                </button>
+                <button type="button" role="tab" aria-selected="false" class="filter-btn" data-category="Living">
+                  Living
+                </button>
+                <button type="button" role="tab" aria-selected="false" class="filter-btn" data-category="Dining">
+                  Dining
+                </button>
+                <button type="button" role="tab" aria-selected="false" class="filter-btn" data-category="Bedroom">
+                  Bedroom
+                </button>
+                <button type="button" role="tab" aria-selected="false" class="filter-btn" data-category="Storage">
+                  Storage
+                </button>
+                <button type="button" role="tab" aria-selected="false" class="filter-btn" data-category="Accents">
+                  Accents
+                </button>
+              </div>
+            </div>
+
+            <div id="products-grid" class="products-grid">
+              <!-- Populated cleanly by script.js -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Editorial Interior Gallery -->
+        <section id="gallery" class="section-gallery">
+          <div class="container">
+            <div class="section-header">
+              <p class="eyebrow">Interior Gallery</p>
+              <h2 class="section-title">Bespoke Spaces &amp; Salons</h2>
+            </div>
+
+            <div id="gallery-grid" class="gallery-grid">
+              <button
+                type="button"
+                class="gallery-card gallery-card-wide"
+                data-gallery-index="0"
+                aria-label="Inspect Royal Majlis Reception Lounge"
+              >
+                <img
+                  src="./assets/gallery-majlis.jpg"
+                  alt="Royal Majlis Reception Lounge"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="gallery-scrim" aria-hidden="true"></div>
+                <div class="gallery-caption">
+                  <h3 class="gallery-title">Royal Majlis Reception Lounge</h3>
+                  <p class="gallery-subtitle">Midnight navy tufted modular seating · Custom walnut tables</p>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                class="gallery-card"
+                data-gallery-index="1"
+                aria-label="Inspect Fluted Walnut Dressing Suite"
+              >
+                <img
+                  src="./assets/gallery-dressing.jpg"
+                  alt="Fluted Walnut Dressing Suite"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="gallery-scrim" aria-hidden="true"></div>
+                <div class="gallery-caption">
+                  <h3 class="gallery-title">Fluted Walnut Dressing Suite</h3>
+                  <p class="gallery-subtitle">Built-to-measure cabinetry · Velvet ottoman bench</p>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                class="gallery-card"
+                data-gallery-index="2"
+                aria-label="Inspect Architectural Living Salon"
+              >
+                <img
+                  src="./assets/hero-royal-salon.jpg"
+                  alt="Architectural Living Salon"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="gallery-scrim" aria-hidden="true"></div>
+                <div class="gallery-caption">
+                  <h3 class="gallery-title">Architectural Living Salon</h3>
+                  <p class="gallery-subtitle">Smoked walnut sofa · Brass accents &amp; dark slate flooring</p>
+                </div>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Craftsmanship & House Emblem -->
+        <section id="craftsmanship" class="section-craft">
+          <div class="container craft-grid">
+            <div class="craft-crest-wrap">
+              <div class="craft-crest-frame">
+                <img
+                  src="./assets/zamzam-crest.jpeg"
+                  alt="Official Zamzam Furniture royal fountain armchair crest"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+            </div>
+
+            <div class="craft-body">
+              <p class="eyebrow">House Emblem &amp; Heritage</p>
+              <h2 class="section-title-lg">Built to Order with Architectural Precision</h2>
+              <p class="craft-desc">
+                Inspired by our signature fountain-and-armchair medallion, every Zamzam
+                Furniture piece unites hand-selected kiln-dried walnut, honed marble, and
+                tailored velvet upholstery crafted by master joiners for lasting presence.
+              </p>
+
+              <div class="craft-features">
+                <div class="craft-feature">
+                  <svg class="icon-lg icon-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+                    <path d="M15 18H9" />
+                    <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+                    <circle cx="17" cy="18" r="2" />
+                    <circle cx="7" cy="18" r="2" />
+                  </svg>
+                  <div>
+                    <h3 class="craft-feature-title">All Pakistan Delivery</h3>
+                    <p class="craft-feature-text">
+                      Careful protective packing and nationwide delivery straight to your home
+                      anywhere in Pakistan.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="craft-feature">
+                  <svg class="icon-lg icon-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                  <div>
+                    <h3 class="craft-feature-title">Bespoke Sizing</h3>
+                    <p class="craft-feature-text">
+                      Choose custom fabrics, wood stains, and dimensions tailored directly in
+                      our showroom.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Showroom & Location Section (Kasur) -->
+        <section id="showroom" class="section-showroom">
+          <div class="container showroom-grid">
+            <div class="showroom-info">
+              <p class="eyebrow">Visit Our Showroom</p>
+              <h2 class="section-title-lg">Zamzam Furniture · Kasur</h2>
+              <p class="showroom-desc">
+                Walk-in showroom visits and private room consultations available daily.
+                Experience our walnut finishes, marble slabs, and velvet upholstery swatches
+                in person at our Kasur showroom.
+              </p>
+
+              <div class="showroom-details">
+                <div class="showroom-row">
+                  <svg class="icon-lg icon-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  <div>
+                    <p class="detail-label">Location</p>
+                    <p class="detail-value">
+                      Dipalpur Road, Bypass Gol Chakkar, Faqeeri Wala, Tehsil &amp; District Kasur
+                    </p>
+                  </div>
+                </div>
+
+                <div class="showroom-row">
+                  <svg class="icon-lg icon-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  <div>
+                    <p class="detail-label">Showroom Hours</p>
+                    <p class="detail-value">
+                      Saturday – Thursday · Open All Day (Friday Closed)
+                    </p>
+                  </div>
+                </div>
+
+                <div class="showroom-row">
+                  <svg class="icon-lg icon-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                  <div>
+                    <p class="detail-label">Phone / WhatsApp</p>
+                    <a href="tel:+923204811740" class="detail-phone mono tabular">
+                      0320-4811740
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="showroom-actions">
+                <a href="tel:+923204811740" class="btn btn-primary btn-md">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                  <span>Call 0320-4811740</span>
+                </a>
+                <a
+                  href="https://wa.me/923204811740"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-outline btn-md"
+                >
+                  <span>Message on WhatsApp</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="showroom-media">
+              <div class="showroom-image-frame">
+                <img
+                  src="./assets/sovereign-wingback.jpg"
+                  alt="Zamzam Furniture Kasur showroom centerpiece armchair"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Quiet Editorial Footer -->
+      <footer class="footer">
+        <div class="container footer-inner">
+          <div class="footer-brand">
+            <img
+              src="./assets/zamzam-crest.jpeg"
+              alt="Zamzam Furniture crest"
+              class="footer-crest"
+              referrerpolicy="no-referrer"
+            />
+            <div>
+              <p class="footer-brand-name">Zamzam Furniture</p>
+              <p class="footer-brand-sub">Dipalpur Road, Faqeeri Wala, Kasur · Est. 1998</p>
+            </div>
+          </div>
+
+          <div class="footer-links">
+            <a href="#hero" class="footer-link" data-scroll="hero">Home</a>
+            <a href="#collection" class="footer-link" data-scroll="collection">Collection</a>
+            <a href="#gallery" class="footer-link" data-scroll="gallery">Gallery</a>
+            <a href="#showroom" class="footer-link" data-scroll="showroom">Kasur Showroom</a>
+            <a href="tel:+923204811740" class="footer-phone mono tabular">0320-4811740</a>
+            <span class="sep" aria-hidden="true">·</span>
+            <span>© <span id="current-year">2026</span> Zamzam Furniture</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div id="product-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-product-title">
+      <div class="modal-card" id="product-modal-card">
+        <div class="modal-grid">
+          <div class="modal-media">
+            <img id="modal-product-img" src="" alt="" referrerpolicy="no-referrer" />
+          </div>
+
+          <div class="modal-body">
+            <div class="modal-header">
+              <div>
+                <p id="modal-product-meta" class="modal-sku mono"></p>
+                <h2 id="modal-product-title" class="modal-title"></h2>
+              </div>
+              <button type="button" id="modal-close-btn" class="modal-close" aria-label="Close product details">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 6 6 18" />
+                  <path d="m6 6 12 12" />
+                </svg>
+              </button>
+            </div>
+
+            <p id="modal-product-lead" class="modal-lead"></p>
+            <p id="modal-product-desc" class="modal-desc"></p>
+
+            <div class="modal-finishes">
+              <p class="modal-finish-label">
+                Available Finish: <strong id="modal-finish-name"></strong>
+              </p>
+              <div id="modal-finish-buttons" class="modal-finish-buttons"></div>
+            </div>
+
+            <dl class="modal-specs">
+              <div class="spec-row">
+                <dt>Dimensions</dt>
+                <dd id="modal-spec-dimensions" class="mono tabular"></dd>
+              </div>
+              <div class="spec-row">
+                <dt>Materials</dt>
+                <dd id="modal-spec-materials"></dd>
+              </div>
+              <div class="spec-row">
+                <dt>Showroom</dt>
+                <dd class="spec-gold">Dipalpur Road, Bypass Gol Chakkar, Faqeeri Wala, Tehsil &amp; District Kasur</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Delivery</dt>
+                <dd>All Pakistan Delivery</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Contact</dt>
+                <dd class="mono tabular">0320-4811740</dd>
+              </div>
+              <p id="modal-spec-craft" class="spec-note"></p>
+            </dl>
+
+            <div class="modal-actions">
+              <a href="tel:+923204811740" class="btn btn-primary btn-modal-call">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+                <span>Call 0320-4811740</span>
+              </a>
+              <button type="button" id="modal-kasur-btn" class="btn btn-outline btn-modal-loc">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span>Kasur</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gallery Lightbox Modal -->
+    <div id="lightbox-modal" class="lightbox-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+      <div class="lightbox-card" id="lightbox-card">
+        <button type="button" id="lightbox-close-btn" class="lightbox-close" aria-label="Close image preview">
+          <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+        <img id="lightbox-img" src="" alt="" referrerpolicy="no-referrer" />
+        <div class="lightbox-caption">
+          <h3 id="lightbox-title" class="lightbox-title"></h3>
+          <p id="lightbox-subtitle" class="lightbox-subtitle"></p>
+        </div>
+      </div>
+    </div>
+
+    <script src="./script.js"></script>
   </body>
 </html>
